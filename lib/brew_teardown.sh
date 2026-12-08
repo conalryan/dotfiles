@@ -27,7 +27,6 @@ brew uninstall zsh
 
 # IDE ~like
 brew uninstall neovim
-brew uninstall --cask postman
 brew uninstall --cask visual-studio-code
 
 brew uninstall --cask font-fira-code-nerd-font
@@ -35,9 +34,6 @@ brew uninstall --cask font-hack-nerd-font
 brew uninstall --cask font-meslo-lg-nerd-font
 brew uninstall --cask font-noto-nerd-font
 brew uninstall --cask font-ubuntu-nerd-font
-
-# Node
-brew uninstall fnm
 
 # Storage
 brew uninstall google-drive
@@ -50,8 +46,6 @@ brew uninstall ctags
 brew uninstall exa
 brew uninstall fzf
 brew uninstall git
-brew uninstall httpie
-brew uninstall http-server
 brew uninstall ripgrep
 brew uninstall rsync
 brew uninstall tree

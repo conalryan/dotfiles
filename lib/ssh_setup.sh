@@ -1,28 +1,23 @@
 #!/bin/bash
 
-DEPLOYED="`whoami`-deployed-`date +%Y-%m-%d`"
-INTERNAL="`whoami`-internal-`date +%Y-%m-%d`" 
+LABEL="`whoami`-`date +%Y-%m-%d`"
 
 # Generate
 echo "Generating..."
-ssh-keygen -t rsa -b 2048 -C $DEPLOYED -f ~/.ssh/$DEPLOYED
-ssh-keygen -t rsa -b 2048 -C $INTERNAL -f ~/.ssh/$INTERNAL
+ssh-keygen -t rsa -b 2048 -C $LABEL -f ~/.ssh/$LABEL
 
 # Verify
 echo "Verifying..."
-ssh-keygen -l -E md5 -f ~/.ssh/$DEPLOYED
-ssh-keygen -l -f ~/.ssh/$DEPLOYED
-ssh-keygen -l -E md5 -f ~/.ssh/$INTERNAL
-ssh-keygen -l -f ~/.ssh/$INTERNAL
+ssh-keygen -l -E md5 -f ~/.ssh/$LABEL
+ssh-keygen -l -f ~/.ssh/$LABEL
 
 # Use
 echo "Using..."
-ssh-add ~/.ssh/$DEPLOYED
-ssh-add ~/.ssh/$INTERNAL
+ssh-add ~/.ssh/$LABEL
 
 # Config
 echo "Host *
   UseKeychain yes
   AddKeysToAgent yes
-  IdentityFile ~/.ssh/$INTERNAL" >> ~/.ssh/config
+  IdentityFile ~/.ssh/$LABEL" >> ~/.ssh/config
 

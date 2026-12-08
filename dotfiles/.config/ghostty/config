@@ -2,7 +2,7 @@ theme = vscode-dark
 
 # --- TMUX -----------------------------------------------------------------
 
-command = /opt/homebrew/bin/tmux attach-session -t default || /opt/homebrew/bin/tmux new-session -s default
+command = /opt/homebrew/bin/tmux attach-session -t ONE || /opt/homebrew/bin/tmux new-session -s ONE
 
 # Map Cmd + t to create a new Tmux window (tab)
 keybind = super+t=text:\x02c

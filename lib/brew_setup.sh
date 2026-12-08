@@ -30,7 +30,6 @@ echo "--- Install ---"
 brew install spotify
 brew install --cask figma
 brew install --cask obsidian
-brew install --cask slack
 
 # Browsers
 brew install --cask firefox
@@ -38,6 +37,7 @@ brew install google-chrome
 
 # Env
 brew install --cask docker
+brew install pnpm
 
 # Terminal
 brew install --cask ghostty
@@ -47,18 +47,11 @@ brew install zsh
 
 # IDE ~like
 brew install neovim
-brew install --cask postman
 brew install --cask visual-studio-code
 
 brew tap homebrew/cask-fonts
 brew install --cask font-fira-code-nerd-font
 brew install --cask font-hack-nerd-font
-brew install --cask font-meslo-lg-nerd-font
-brew install --cask font-noto-nerd-font
-brew install --cask font-ubuntu-nerd-font
-
-# Node
-brew install fnm
 
 # Storage
 brew install google-drive
@@ -71,8 +64,6 @@ brew install ctags
 brew install exa
 brew install fzf
 brew install git
-brew install httpie
-brew install http-server
 brew install ripgrep
 brew install rsync
 brew install tree
