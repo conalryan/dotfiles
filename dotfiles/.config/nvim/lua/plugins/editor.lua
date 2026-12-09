@@ -60,11 +60,6 @@ return {
 		end,
 	},
 	{
-		"numToStr/Comment.nvim",
-		keys = { "gc", "gb" },
-		opts = {},
-	},
-	{
 		"windwp/nvim-autopairs",
 		event = "InsertEnter",
 		opts = {},

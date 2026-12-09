@@ -1,42 +1,89 @@
+# --- OH MY ZSH ------------------------------------------------------------
 export ZSH="$HOME/.oh-my-zsh"
 
-ZSH_THEME="robbyrussell"
+# Starship draws the prompt when installed; fall back to a built-in theme.
+if command -v starship >/dev/null 2>&1; then
+  ZSH_THEME=""
+else
+  ZSH_THEME="robbyrussell"
+fi
 
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-plugins=(git)
+# Custom plugins live in $ZSH/custom/plugins (see lib/shell_setup.sh).
+# zsh-syntax-highlighting must stay last.
+plugins=(
+  git
+  docker
+  gh
+  zsh-autosuggestions
+  zsh-history-substring-search
+  zsh-syntax-highlighting
+)
 
 source $ZSH/oh-my-zsh.sh
 
+# --- PATH (no duplicates; Homebrew is set up in ~/.zprofile) --------------
+typeset -U path PATH
+path=(
+  "$HOME/bin"
+  "$HOME/.local/bin"
+  "$HOME/.bun/bin"
+  "$HOME/.cargo/bin"
+  "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/rustup/bin"
+  $path
+)
+
+# --- ENVIRONMENT ----------------------------------------------------------
+export EDITOR=nvim
+export VISUAL=nvim
+export PAGER=less
+
+# --- HISTORY --------------------------------------------------------------
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS SHARE_HISTORY INC_APPEND_HISTORY
+
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey '^[OA' history-substring-search-up
+bindkey '^[OB' history-substring-search-down
+
 # --- ALIASES --------------------------------------------------------------
-
+alias ls='eza --group-directories-first --icons=auto'
+alias l='eza -1ahl --git'
+alias ll='eza -lah --git'
+alias lt='eza --tree --level=2'
+alias cat='bat --paging=never'
 alias fzfp="fzf --height 40% --preview 'bat --style=numbers --color=always --line-range :500 {}'"
-alias ls="ls -p -G"
-alias l="eza -1ahl" # eza replacement for ls
-alias p="pnpm"
-alias ssh='ghostty +ssh --'
+alias p='pnpm'
+alias g='git'
+alias lg='lazygit'
+alias v='nvim'
+alias dc='docker compose'
+alias reload='exec zsh'
+alias devcloud-curl='curl --cacert ~/.certs/LinodeDevCloudRoot-G1.crt' # devcloud-curl -XGET https://api.devcloud.linode.com/v4/regions | jq "."
 
-# --- EXPORTS --------------------------------------------------------------
+# --- TOOLS (guarded so a missing tool never breaks the shell) -------------
+if command -v fzf >/dev/null 2>&1; then
+  export FZF_DEFAULT_COMMAND='fd --type f --hidden --exclude .git'
+  export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
+  export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
+  export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
+  source <(fzf --zsh) # Ctrl-R history, Ctrl-T files, Alt-C cd
+fi
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)" # z <dir>, zi
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)" # per-project .envrc
+command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
+command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell zsh)"
 
-export PATH="$HOME/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
-export PATH="/usr/local/bin:$PATH"
+# bun completions
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# Fish-like
-source $ZSH/custom/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $ZSH/custom/plugins/zsh-history-substring-search/zsh-history-substring-search.zsh 
-source $ZSH/custom/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-export ZSH_HIGHLIGHT_HIGHLIGHTERS_DIR=$ZSH/custom/plugins/zsh-syntax-highlighting/highlighters
+# Rust: sccache as compiler cache when available
+command -v sccache >/dev/null 2>&1 && export RUSTC_WRAPPER=sccache
 
-# Fuzzy
-export FZF_DEFAULT_COMMAND='rg --files'
-export FZF_CTRL_T_COMMAND="$FZF_DEFAULT_COMMAND"
-[ -f "$HOME/.fzf.zsh" ] && source "$HOME/.fzf.zsh"
-
-# fnm
-export FNM_HOME="/opt/homebrew/bin/fnm"
-export PATH="$FNM_HOME/bin:$PATH"
-eval "$(fnm env --use-on-cd --shell zsh)"
-
-# Swap
-export SWAP="$HOME/.local/share/nvim/swap/"
+# --- MACHINE-LOCAL (never committed) --------------------------------------
+# ~/.secrets.zsh: tokens/passwords (chmod 600), e.g. Artifactory, Corepack, NODE_EXTRA_CA_CERTS.
+# ~/.zshrc.local: anything else specific to this machine.
+[ -f "$HOME/.secrets.zsh" ] && source "$HOME/.secrets.zsh"
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

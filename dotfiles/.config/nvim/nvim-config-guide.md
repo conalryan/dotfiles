@@ -68,6 +68,7 @@ The defaults in `lua/config/options.lua` are chosen for programming and multi-fi
 | Signs | Sign column is always visible to avoid layout shifts |
 | Splits | New vertical and horizontal splits open to the right and below |
 | Scrolling | Six lines/columns of context are kept around the cursor |
+| Editing safety | No swap files; `confirm` asks before closing modified buffers; whitespace (tabs, trailing, nbsp) is visible; `:s` previews with `inccommand=split`; floating windows use rounded borders |
 | UI | True color and cursor-line highlighting are enabled |
 | Responsiveness | `updatetime` is 250 ms and mapping timeout is 400 ms |
 
@@ -86,7 +87,10 @@ Use `:set option?` to inspect a setting, for example `:set shiftwidth?`. Filetyp
 | AI completion | `copilot.lua` | Optional inline GitHub Copilot suggestions |
 | Terminal | `toggleterm.nvim` | Floating terminal inside Neovim |
 | Debugging | `nvim-dap`, `nvim-dap-ui`, `nvim-nio` | Debug adapter sessions, breakpoints, stepping, and inspection |
-| Editing | Comment.nvim, nvim-autopairs | Commenting and automatic bracket pairing |
+| Editing | nvim-autopairs, flash.nvim, mini.surround, oil.nvim | Bracket pairing, jump anywhere (`s`/`S`), surround (`sa`/`sd`/`sr`), edit directories as buffers (`<leader>o`). Commenting uses Neovim's built-in `gc` |
+| Rust | rustaceanvim, crates.nvim | rust-analyzer client (clippy on save, runnables, debuggables, macro expansion via `:RustLsp`) and `Cargo.toml` version hints |
+| Testing | neotest, neotest-python, neotest-vitest | Run tests from the editor: `<leader>tn` nearest, `tf` file, `tl` last, `ts` summary, `to` output |
+| Navigation | vim-tmux-navigator, nvim-treesitter-context, persistence.nvim | `Ctrl-h/j/k/l` across Neovim and tmux panes, sticky scope header, session restore (`<leader>Ss`, `<leader>Sl`) |
 | UI | Gruvbox, lualine, which-key, Trouble, todo-comments | Colorscheme, statusline, mapping discovery, diagnostics, and TODO search |
 | Icons | `nvim-web-devicons` | File and status icons where supported |
 
@@ -100,15 +104,15 @@ Mason is configured to install these servers:
 | --- | --- |
 | TypeScript, JavaScript, React/TSX | `ts_ls` |
 | Angular | `angularls` |
-| Python | `pyright` |
-| Rust | `rust_analyzer` |
+| Python | `pyright` (types, hover) and `ruff` (lint, fixes, import sorting) |
+| Rust | `rust-analyzer` from `rustup`, driven by rustaceanvim (not Mason) |
 | HTML | `html` |
 | CSS and SCSS | `cssls` |
 | Markdown | `marksman` |
 | Bash | `bashls` |
 | JavaScript/TypeScript linting | `eslint` |
 
-When a server attaches to a buffer, the configuration adds navigation and signature-help mappings. TypeScript server preferences enable module-export completions and prefer non-relative import paths, supporting auto-import suggestions when the language server can resolve the project.
+When a server attaches to a buffer, the configuration adds navigation and signature-help mappings and enables inlay hints. TypeScript server preferences enable module-export completions and prefer non-relative import paths, supporting auto-import suggestions when the language server can resolve the project.
 
 Common LSP actions:
 

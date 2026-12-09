@@ -10,13 +10,13 @@ This is a modular Neovim setup for day-to-day development, code review, and debu
 - A C compiler and `make` for Telescope's native fuzzy finder
 - `tree-sitter-cli`, `tar`, and `curl` for Treesitter parser installation
 - Language tools installed in each project or through Mason: TypeScript/Angular, Python, Rust, HTML/CSS, Markdown, and Bash language servers
-- Formatters and linters installed in the project or on `PATH`: Prettier, Oxfmt, Oxlint, Ruff, rustfmt, StyLua, shfmt, and ShellCheck as needed
+- Formatters and linters installed in the project or on `PATH`: Prettier, Oxfmt, Oxlint, Ruff, rustfmt, StyLua, shfmt, and ShellCheck as needed (the repo `Brewfile` and `lib/lang_setup.sh` install most of these; `rust-analyzer` comes from `rustup component add rust-analyzer`)
 - Debug adapters installed with Mason and project runtimes as needed; see the [debugging guide](nvim-config-guide.md#debugging)
 
 On macOS, install Neovim and common system tools with Homebrew:
 
 ```sh
-brew install neovim git ripgrep make tree-sitter-cli
+brew bundle --file=../../../Brewfile   # from this directory in the repo; or: brew install neovim git ripgrep make tree-sitter-cli
 ```
 
 ## First Run

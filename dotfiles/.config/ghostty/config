@@ -1,8 +1,29 @@
 theme = vscode-dark
 
+# --- FONT / WINDOW ---------------------------------------------------------
+font-family = "FiraCode Nerd Font"
+font-size = 14
+font-thicken = true
+window-save-state = always
+confirm-close-surface = false
+mouse-hide-while-typing = true
+copy-on-select = clipboard
+scrollback-limit = 20000000
+
+# Alt works as Meta in nvim/tmux
+macos-option-as-alt = true
+
+# ssh-env/ssh-terminfo make remote hosts understand xterm-ghostty
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
+
+# Drop-down terminal on Ctrl+`
+quick-terminal-position = top
+keybind = global:ctrl+grave_accent=toggle_quick_terminal
+
 # --- TMUX -----------------------------------------------------------------
 
-command = /opt/homebrew/bin/tmux attach-session -t ONE || /opt/homebrew/bin/tmux new-session -s ONE
+# Attach to CER, or create it when no session exists (including after a reboot).
+command = /opt/homebrew/bin/tmux new-session -A -s CER
 
 # Map Cmd + t to create a new Tmux window (tab)
 keybind = super+t=text:\x02c
@@ -19,4 +40,3 @@ keybind = super+d=text:\x02%
 
 # Map Cmd + Shift + d to split pane horizontally
 keybind = super+shift+d=text:\x02"
-

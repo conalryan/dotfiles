@@ -2,8 +2,8 @@ return {
 	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
-			"williamboman/mason.nvim",
-			"williamboman/mason-lspconfig.nvim",
+			"mason-org/mason.nvim",
+			"mason-org/mason-lspconfig.nvim",
 			"hrsh7th/cmp-nvim-lsp",
 		},
 		config = function()
@@ -12,7 +12,7 @@ return {
 				ensure_installed = {
 					"ts_ls",
 					"pyright",
-					"rust_analyzer",
+					"ruff",
 					"html",
 					"cssls",
 					"marksman",
@@ -25,6 +25,12 @@ return {
 
 			vim.api.nvim_create_autocmd("LspAttach", {
 				callback = function(event)
+					local client = vim.lsp.get_client_by_id(event.data.client_id)
+					-- pyright owns hover; ruff only lints, fixes and organizes imports
+					if client and client.name == "ruff" then
+						client.server_capabilities.hoverProvider = false
+					end
+					vim.lsp.inlay_hint.enable(true, { bufnr = event.buf })
 					local opts = { buffer = event.buf }
 					vim.keymap.set("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to definition" }))
 					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, vim.tbl_extend("force", opts, { desc = "Go to declaration" }))
@@ -39,7 +45,7 @@ return {
 			local servers = {
 				"ts_ls",
 				"pyright",
-				"rust_analyzer",
+				"ruff",
 				"html",
 				"cssls",
 				"marksman",

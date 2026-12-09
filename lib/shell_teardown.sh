@@ -1,5 +1,8 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Remove Oh My Zsh and tpm.
+source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 
-ZSH="$HOME/.oh-my-zsh"
+ZSH="${ZSH:-$HOME/.oh-my-zsh}"
 
-rm -rfv $ZSH
+confirm "Remove $ZSH and ~/.tmux/plugins?" || exit 0
+run rm -rf "$ZSH" "$HOME/.tmux/plugins"

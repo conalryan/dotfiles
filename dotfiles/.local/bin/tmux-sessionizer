@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Fuzzy-pick a project under ~/dev/<group>/<repo> and jump to (or create) its tmux session.
+# Usage: tmux-sessionizer [dir]      (bound to prefix + f in ~/.tmux.conf)
+set -euo pipefail
+
+dir="${1:-}"
+if [[ -z "$dir" ]]; then
+  dir="$(find "$HOME/dev" -mindepth 2 -maxdepth 2 -type d -not -name '.*' 2>/dev/null | fzf || true)"
+fi
+[[ -n "$dir" ]] || exit 0
+
+name="$(basename "$dir" | tr . _)"
+
+if ! tmux has-session -t="$name" 2>/dev/null; then
+  tmux new-session -ds "$name" -c "$dir"
+fi
+
+if [[ -n "${TMUX:-}" ]]; then
+  tmux switch-client -t "$name"
+else
+  tmux attach-session -t "$name"
+fi
