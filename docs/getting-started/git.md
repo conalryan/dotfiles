@@ -19,10 +19,21 @@ git stash -u && git stash pop    # shelve work incl. untracked files
 git reflog                       # find "lost" commits
 ```
 
+Undo and inspect (aliases from `.gitconfig`):
+
+```sh
+git staged                       # diff of what is staged          git unstage <file>   # unstage a file
+git uncommit                     # undo last commit, keep changes staged
+git last                         # last commit with stats          git root             # repo root path
+git fixup <sha>                  # commit --fixup (see workflow below)
+```
+
+Oh My Zsh git plugin shortcuts: `g`, `gst` (status), `gsw`/`gswc` (switch / create), `gaa` (add all), `gcmsg "msg"`, `gd`/`gds` (diff / staged), `gp`/`gl` (push / pull), `glol` (graph log), `grbi` (rebase -i), `gstp` (stash pop).
+
 ## Clean history workflow
 
 ```sh
-git commit --fixup <sha>                          # tag a small fix for an earlier commit
+git fixup <sha>                                   # tag a small fix for an earlier commit (commit --fixup)
 git rebase -i --autosquash origin/develop         # fixups fold into place automatically
 git rebase --continue | --abort                   # during conflicts
 git pl                                            # publish the rewritten branch safely
@@ -61,7 +72,7 @@ echo c > c.txt && git add c.txt && git commit -m "feat: add c"
 
 # fix a typo in b.txt and fold it into the "add b" commit
 echo B > b.txt && git add b.txt
-git commit --fixup HEAD~1
+git fixup HEAD~1
 GIT_SEQUENCE_EDITOR=true git rebase -i --autosquash develop   # non-interactive for the exercise
 git lg                                                        # two commits, no fixup commit
 

@@ -31,6 +31,7 @@
 
 [delta]
     navigate = true
+    line-numbers = true
 
 [diff]
     algorithm = histogram
@@ -87,6 +88,13 @@
     shorty = status --short --branch
     co = checkout
     sw = switch
+    root = rev-parse --show-toplevel
+
+    # Staging and undoing
+    staged = diff --staged
+    unstage = restore --staged
+    uncommit = reset --soft HEAD~1    # undo the last commit, keep the changes staged
+    fixup = commit --fixup            # usage: git fixup <sha>, then git rebase -i --autosquash
 
     # Amend and force-push. Refuses to run on a protected branch.
     amend = commit --amend --no-edit
@@ -99,6 +107,7 @@
     cleanup = "!git branch --merged | grep -Ev '^\\*|^\\s*(main|master|develop|release.*)$' | xargs -n 1 git branch -d"
 
     # History
+    last = log -1 --stat
     lg1 = log --graph --abbrev-commit --decorate --date=relative --format=format:'%C(bold blue)%h%C(reset) - %C(bold green)(%ar)%C(reset) %C(white)%s%C(reset) %C(dim white)- %an%C(reset)%C(bold yellow)%d%C(reset)' --all
     lg2 = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(bold yellow)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)' --all
     lg = !git lg1

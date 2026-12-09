@@ -14,6 +14,10 @@ Config: `~/.zshrc` (from `dotfiles/.zshrc`). Reload with `reload`. Local-only va
 | `→` | accept the grey autosuggestion |
 | `ll`, `lt`, `l` | eza: long list with git status / tree (2 levels) / one-per-line with hidden files |
 
+Aliases: `lg` lazygit · `v` nvim · `p` pnpm · `dc` docker compose · `g` git (plus the Oh My Zsh git shortcuts, see the [Git guide](git.md)) · `reload` restart zsh.
+
+Helpers: `port 3000` shows the process listening on a port (for `EADDRINUSE`; then `kill <PID>`). Start a command with a space to keep it out of history. `uv` and Docker/gh commands tab-complete.
+
 ## Search and inspect
 
 ```sh

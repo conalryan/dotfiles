@@ -41,7 +41,7 @@ export PAGER=less
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=100000
 SAVEHIST=100000
-setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS SHARE_HISTORY INC_APPEND_HISTORY
+setopt HIST_IGNORE_ALL_DUPS HIST_REDUCE_BLANKS HIST_IGNORE_SPACE SHARE_HISTORY INC_APPEND_HISTORY # a leading space keeps a command out of history
 
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
@@ -56,12 +56,15 @@ alias lt='eza --tree --level=2'
 alias cat='bat --paging=never'
 alias fzfp="fzf --height 40% --preview 'bat --style=numbers --color=always --line-range :500 {}'"
 alias p='pnpm'
-alias g='git'
 alias lg='lazygit'
 alias v='nvim'
 alias dc='docker compose'
 alias reload='exec zsh'
 alias devcloud-curl='curl --cacert ~/.certs/LinodeDevCloudRoot-G1.crt' # devcloud-curl -XGET https://api.devcloud.linode.com/v4/regions | jq "."
+
+# --- FUNCTIONS ------------------------------------------------------------
+# What is listening on a port? port 3000 -> kill the PID if EADDRINUSE
+port() { lsof -nP -iTCP:"${1:?usage: port <number>}" -sTCP:LISTEN; }
 
 # --- TOOLS (guarded so a missing tool never breaks the shell) -------------
 if command -v fzf >/dev/null 2>&1; then
@@ -76,10 +79,13 @@ command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)" # per-project .en
 command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 command -v fnm >/dev/null 2>&1 && eval "$(fnm env --use-on-cd --shell zsh)"
 
+command -v uv >/dev/null 2>&1 && eval "$(uv generate-shell-completion zsh)"
+
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
-# Rust: sccache as compiler cache when available
+# Rust: readable panics; sccache as compiler cache when available
+export RUST_BACKTRACE=1
 command -v sccache >/dev/null 2>&1 && export RUSTC_WRAPPER=sccache
 
 # --- MACHINE-LOCAL (never committed) --------------------------------------
